@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林羽堂 | 個人簡歷</title>
+    <!-- 引入 Google Fonts：使用具備日系排版質感的明體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS 變數定義：米白、淺灰、木質色、柔和綠色 */
+        :root {
+            --bg-color: #FAFAFA; /* 米白底色 */
+            --text-color: #4A4A4A; /* 深灰文字，較不刺眼 */
+            --light-text: #8C8C8C; /* 淺灰文字 */
+            --wood-color: #C3A68B; /* 溫和的木質色 */
+            --soft-green: #CBD5C0; /* 柔和綠色 */
+            --border-color: #EAEAEA;
+            --font-main: 'Shippori Mincho', 'Noto Serif TC', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 2.2;
+            letter-spacing: 0.1em;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: var(--soft-green);
+            color: #fff;
+        }
+
+        /* 留白充足的容器 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Hero 區塊 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 80px 0;
+        }
+
+        .hero-img-wrap {
+            width: 280px;
+            height: 380px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            position: relative;
+            background-color: #fff;
+            padding: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+        }
+
+        .hero-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* 輕微調色以符合日系清新感：減弱飽和度、微調色調 */
+            filter: grayscale(15%) brightness(1.05) sepia(5%);
+            transition: transform 0.8s ease;
+        }
+        
+        .hero-img-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 背景裝飾色塊 */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60vw;
+            height: 60vh;
+            background-color: var(--soft-green);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.15;
+            filter: blur(80px);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            letter-spacing: 0.3em;
+            text-indent: 0.3em;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.1rem;
+            color: var(--wood-color);
+            letter-spacing: 0.25em;
+        }
+
+        /* 段落通用設定 */
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 60px;
+            text-align: center;
+            color: var(--text-color);
+            position: relative;
+            letter-spacing: 0.3em;
+            text-indent: 0.3em;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--wood-color);
+            margin: 25px auto 0;
+        }
+
+        /* 基本資料 (About) */
+        .info-card {
+            background-color: #fff;
+            padding: 60px;
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-bottom: 1px dotted var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--light-text);
+            letter-spacing: 0.15em;
+        }
+
+        .info-value {
+            font-size: 1.05rem;
+            color: var(--text-color);
+        }
+
+        /* 雙欄圖文排版區塊，增加生活感留白 */
+        .split-section {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin: 100px 0;
+        }
+        
+        .split-section.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .split-content {
+            flex: 1;
+        }
+
+        .split-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .split-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border-radius: 2px;
+        }
+
+        /* 裝飾線 */
+        .split-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 60%;
+            height: 60%;
+            border: 1px solid var(--wood-color);
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        .split-section.reverse .split-image::after {
+            right: auto;
+            left: -20px;
+        }
+
+        /* 教育背景 & 技能 */
+        .timeline-item {
+            margin-bottom: 50px;
+            padding-left: 30px;
+            border-left: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            background-color: var(--soft-green);
+            border-radius: 50%;
+            left: -5px;
+            top: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            font-size: 1rem;
+            color: var(--light-text);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .skill-group {
+            background: #fff;
+            padding: 40px;
+            border-top: 3px solid var(--wood-color);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .skill-group:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+        }
+
+        .skill-group h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            letter-spacing: 0.15em;
+        }
+
+        .skill-group p {
+            font-size: 0.95rem;
+            color: var(--light-text);
+        }
+
+        /* 個人特質 */
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .trait-item {
+            background-color: #fff;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+            transition: border-color 0.4s ease;
+        }
+
+        .trait-item:hover {
+            border-color: var(--border-color);
+        }
+
+        .trait-num {
+            font-size: 3rem;
+            color: var(--bg-color);
+            /* 使用文字陰影模擬鏤空字體感 */
+            text-shadow: -1px -1px 0 var(--soft-green), 1px -1px 0 var(--soft-green), -1px 1px 0 var(--soft-green), 1px 1px 0 var(--soft-green);
+            font-weight: 300;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', serif;
+            opacity: 0.5;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+
+        .trait-title {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: var(--wood-color);
+            font-weight: 500;
+        }
+
+        .trait-desc {
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 100px 0 60px;
+            color: var(--light-text);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+        }
+        
+        .footer-line {
+            width: 1px;
+            height: 40px;
+            background-color: var(--border-color);
+            margin: 0 auto 30px;
+        }
+
+        /* 照片畫廊 - 穿插於段落間的生活感圖片 */
+        .gallery-wrap {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .gallery-wrap img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(10%) sepia(5%);
+        }
+
+        /* 動畫效果相關 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 響應式排版 */
+        @media (max-width: 768px) {
+            .info-card {
+                padding: 40px 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .split-section, .split-section.reverse {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .gallery-wrap {
+                grid-template-columns: 1fr;
+            }
+            .gallery-wrap img {
+                height: 250px;
+            }
+            section {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 主視覺 Hero區塊 -->
+        <section class="hero fade-in">
+            <div class="hero-img-wrap">
+                <!-- 個人生活照 -->
+                <img src="1694285204152.jpg" alt="林羽堂 個人照">
+            </div>
+            <h1>林羽堂</h1>
+            <p class="subtitle">數位媒體設計師 / 平面設計助理</p>
+        </section>
+
+        <!-- 基本資料 -->
+        <section id="about" class="fade-in">
+            <h2 class="section-title">基本資料</h2>
+            <div class="info-card">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">年齡</span>
+                        <span class="info-value">20歲</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">星座</span>
+                        <span class="info-value">處女座 (Virgo)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">聯絡電話</span>
+                        <span class="info-value">0933-835-937</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">電子信箱</span>
+                        <span class="info-value">lin.yutang@email.com</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 生活感過場圖片 -->
+        <div class="gallery-wrap fade-in">
+            <img src="IMG_0155.JPG" alt="生活照" style="height: auto;">
+            <img src="PXL_20220930_055644902.jpg" alt="生活照" style="height: auto;">
+        </div>
+
+        <!-- 雙欄排版：教育背景與技能 -->
+        <section id="resume-details" class="fade-in">
+            
+            <div class="split-section">
+                <div class="split-content">
+                    <h2 class="section-title" style="text-align: left;">教育背景</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h3 class="timeline-title">嶺東科技大學 | 數位媒體設計系（在學中）</h3>
+                            <p class="timeline-desc">深化品牌形象設計、包裝設計及數位影像處理專業。</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3 class="timeline-title">大明高中 | 美工科（畢業）</h3>
+                            <p class="timeline-desc">奠定紮實的手繪素描、色彩學及立體造形基礎。</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3 class="timeline-title">長億高級中學 | 國中部（畢業）</h3>
+                            <p class="timeline-desc">美術啟蒙階段，多次參與校內藝術活動與創作。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="split-image">
+                    <img src="PXL_20220930_055649481.jpg" alt="生活照">
+                </div>
+            </div>
+
+            <div class="split-section reverse" style="margin-top: 150px;">
+                <div class="split-content">
+                    <h2 class="section-title" style="text-align: left;">專業技能</h2>
+                    <div class="skills-container" style="grid-template-columns: 1fr; gap: 30px;">
+                        <div class="skill-group" style="padding: 30px;">
+                            <h3>設計軟體</h3>
+                            <p>Adobe Illustrator, Photoshop, InDesign</p>
+                        </div>
+                        <div class="skill-group" style="padding: 30px;">
+                            <h3>美術專長</h3>
+                            <p>手繪插畫、複合媒材創作、色彩計畫</p>
+                        </div>
+                        <div class="skill-group" style="padding: 30px;">
+                            <h3>排版編輯</h3>
+                            <p>講求邏輯與秩序的版面配置（處女座細節控特質）</p>
+                        </div>
+                        <div class="skill-group" style="padding: 30px;">
+                            <h3>攝影剪輯</h3>
+                            <p>基礎商業攝影、影片後製處理</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="split-image">
+                    <img src="PXL_20220930_055629359.jpg" alt="生活照">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 個人特質 -->
+        <section id="traits" class="fade-in">
+            <h2 class="section-title">個人特質與優勢</h2>
+            <div class="traits-grid">
+                <div class="trait-item">
+                    <div class="trait-num">01</div>
+                    <h3 class="trait-title">極致細節控</h3>
+                    <p class="trait-desc">承襲處女座對完美的追求，對設計稿的像素級對齊與色準有高度堅持。</p>
+                </div>
+                <div class="trait-item">
+                    <div class="trait-num">02</div>
+                    <h3 class="trait-title">跨領域思維</h3>
+                    <p class="trait-desc">從美工科的實作經驗跨足視傳系的商業邏輯，兼具工藝美感與市場觀點。</p>
+                </div>
+                <div class="trait-item">
+                    <div class="trait-num">03</div>
+                    <h3 class="trait-title">組織與效率</h3>
+                    <p class="trait-desc">擅長整理複雜的資訊，能在混亂的專案需求中抽絲剝繭，產出條理分明的作品。</p>
+                </div>
+                <div class="trait-item">
+                    <div class="trait-num">04</div>
+                    <h3 class="trait-title">熱愛生活</h3>
+                    <p class="trait-desc">透過模型收藏與園藝培養對空間感與生命力的觀察，並將其轉化為設計靈感。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品集方向 -->
+        <section id="portfolio" class="fade-in" style="text-align: center; padding-bottom: 60px;">
+            <h2 class="section-title">作品集方向</h2>
+            <p style="color: var(--text-color); max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 2.2;">
+                目前累積包含品牌識別、書籍排版及多項手繪藝術作品，<br>展現從傳統美工到現代視傳的轉型軌跡。
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-line"></div>
+        <p>&copy; 2024 Lin Yu-Tang. All Rights Reserved.</p>
+    </footer>
+
+    <!-- 捲動漸出動畫腳本（讓畫面感覺更優雅安靜） -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+            
+            // 讓第一區塊載入時立即可見
+            setTimeout(() => {
+                const hero = document.querySelector('.hero.fade-in');
+                if(hero) hero.classList.add('visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
